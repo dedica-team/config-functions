@@ -8,6 +8,17 @@ Development
 - Security: Pin references to Docker images and GitHub Actions ([#21](https://github.com/dedica-team/config-functions/pull/21))
 
 Dependency Updates
+- Java `25.0.2` → `25.0.5`
+- Spring Boot `3.5.14` → `3.5.16`
+- Maven `3.9.15` → `3.10.2`
+  - JReleaser Plugin `1.24.0` → `1.27.0`
+  - Surefire Plugin `3.5.5` → `3.6.1`
+  - Flatten Maven Plugin `1.7.3` → `1.10.1`
+- GitHub Actions
+  - Ubuntu Runner `24.04` → `26.04`
+  - Checkout `6.0.2` → `7.0.1`
+  - Setup Java `5.2.0` → `6.3.0`
+  - Maven Dependency Submission `5.0.0` → `6.0.1`
 
 ## 1.2.0 (2026-05-07)
 
