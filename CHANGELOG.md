@@ -2,7 +2,9 @@
 
 ## Upcoming: 1.3.0
 
-Features
+Dependency Updates
+
+## 1.2.1 (2026-12-02)
 
 Development
 - Security: Pin references to Docker images and GitHub Actions ([#21](https://github.com/dedica-team/config-functions/pull/21))
