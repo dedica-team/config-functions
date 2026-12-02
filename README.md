@@ -18,7 +18,7 @@ Add the dependency to your `pom.xml`:
 </dependency>
 ```
 
-That's it. The library is automatically activated via Spring Boot's `EnvironmentPostProcessor` mechanism.
+That's it. The library is automatically activated via a listener registered in Spring Boot's `spring.factories`, which is why the same artifact works with Spring Boot 3 and 4.
 
 ## Usage
 
@@ -116,7 +116,7 @@ jdbc-url: "jdbc:postgresql://user:${fn.urlEncode(${DB_PASSWORD})}@localhost:5432
 
 ## Requirements
 
-- Spring Boot 3.x
+- Spring Boot 3.x or 4.x
 - Java 17+
 
 

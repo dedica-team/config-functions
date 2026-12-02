@@ -1,2 +1,8 @@
-# Add support for additional functions in application.yaml.
-org.springframework.boot.env.EnvironmentPostProcessor=team.dedica.config.functions.FunctionsPropertySourceEnvironmentPostProcessor
+# Adds support for functions in application.yaml.
+#
+# The listener is registered under `org.springframework.context.ApplicationListener`, because
+# that key is identical in Spring Boot 3 and 4.
+# Spring Boot 3 provides the extension point `org.springframework.boot.env.EnvironmentPostProcessor`.
+# Spring Boot 4 moved it to `org.springframework.boot` and removed the old location in 4.2.
+# A single class cannot implement both locations, so this listener is used instead.
+org.springframework.context.ApplicationListener=team.dedica.config.functions.FunctionsPropertySourceApplicationListener

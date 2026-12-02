@@ -40,3 +40,43 @@ jobs:
       # Optional: Uploads the full dependency graph to GitHub to improve the quality of Dependabot alerts this repository can receive
       - name: Update dependency graph
         uses: advanced-security/maven-dependency-submission-action@a64327a7329c9939cf675e458452febe1894a70c # v6.0.1
+
+  # The build job above uses the Spring Boot version defined in the pom.xml (3.5.x).
+  # The library also supports Spring Boot 4, so the tests are executed once more against it.
+  # This guards the compatibility that is achieved by activating the library via an
+  # `ApplicationListener` in `spring.factories` (instead of an `EnvironmentPostProcessor`,
+  # whose interface moved packages in Spring Boot 4).
+  spring-boot-4-compatibility:
+    runs-on: ubuntu-26.04
+    env:
+      # Overrides the `spring-boot.version` property of the pom.xml.
+      # Kept in one place, so the guard below checks exactly the value the tests use.
+      SPRING_BOOT_VERSION: '4.2.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run tests with Spring Boot 4
+        uses: ./.github/workflows/actions/run-maven
+        with:
+          phase: 'test'
+          run-tests: 'true'
+          additional-arguments: '-Dspring-boot.version=${{ env.SPRING_BOOT_VERSION }}'
+
+      # Guards the compatibility claim: if the override were renamed, misspelled or dropped, the
+      # tests above would silently run against the Spring Boot version of the pom.xml (3.5.x) and
+      # would never exercise Spring Boot 4. Placed after the tests on purpose, so it reuses the JDK
+      # that the build action sets up.
+      - name: Verify that the version override takes effect
+        run: |
+          tree="$(./mvnw --batch-mode --no-transfer-progress -Dspring-boot.version="${SPRING_BOOT_VERSION}" dependency:tree)"
+          case "${tree}" in
+            *"spring-boot-starter:jar:4."*)
+              echo "Override is active, the tests ran against Spring Boot ${SPRING_BOOT_VERSION}."
+              ;;
+            *)
+              printf '%s\n' "${tree}"
+              echo "::error::Expected Spring Boot 4, but the dependency tree does not contain a 4.x spring-boot-starter."
+              exit 1
+              ;;
+          esac
+        shell: sh

@@ -57,9 +57,36 @@
       ],
       "datasourceTemplate": "maven",
       "depNameTemplate": "{{groupId}}:{{artifactId}}"
+    },
+
+    // Update the Spring Boot 4 version used by the compatibility job in the Maven workflow.
+    // The pom.xml itself is updated by the default Maven manager, while this reference has
+    // to stay on the last supported Spring Boot 4 line.
+    {
+      "customType": "regex",
+      "description": "Updates the Spring Boot 4 version used by the compatibility CI job.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/maven\\.yaml$/"
+      ],
+      "matchStrings": [
+        "SPRING_BOOT_VERSION:\\s*'(?<currentValue>\\d+\\.\\d+\\.\\d+)'"
+      ],
+      "datasourceTemplate": "maven",
+      "depNameTemplate": "org.springframework.boot:spring-boot-dependencies",
+      "versioningTemplate": "maven"
     }
   ],
 
   "packageRules": [
+    {
+      // The Spring Boot 4 compatibility job in the CI workflow must stay on the Spring Boot 4
+      // line, while the dependency in the pom.xml is updated by the default Maven manager.
+      // Maven range syntax on purpose: Renovate's maven versioning can only parse bracket
+      // intervals, so a comparator set like ">=4.0,<5.0" would be rejected as an invalid range.
+      "matchFileNames": [".github/workflows/maven.yaml"],
+      "matchDatasources": ["maven"],
+      "matchPackageNames": ["org.springframework.boot:spring-boot-dependencies"],
+      "allowedVersions": "[4.0,5.0)"
+    }
   ]
 }

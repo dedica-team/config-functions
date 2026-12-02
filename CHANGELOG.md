@@ -2,6 +2,12 @@
 
 ## Upcoming: 1.3.0
 
+Features
+- Supports Spring Boot 3.x and 4.x, as the library is now activated via an `ApplicationListener` registered in `spring.factories` (the `EnvironmentPostProcessor` interface moved to another package in Spring Boot 4)
+
+Development
+- Replaced `FunctionsPropertySourceEnvironmentPostProcessor` with `FunctionsPropertySourceApplicationListener`
+
 Dependency Updates
 
 ## 1.2.1 (2026-12-02)
