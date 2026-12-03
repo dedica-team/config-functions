@@ -1,8 +1,8 @@
 package team.dedica.config.functions;
 
 import jakarta.annotation.Nonnull;
+import org.springframework.boot.EnvironmentPostProcessor;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.env.EnvironmentPostProcessor;
 import org.springframework.core.Ordered;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MutablePropertySources;
@@ -10,7 +10,7 @@ import org.springframework.core.env.PropertySource;
 
 /// Registers the [FunctionsPropertySource].
 ///
-/// This processor must be registered as `org.springframework.boot.env.EnvironmentPostProcessor`
+/// This processor must be registered as `org.springframework.boot.EnvironmentPostProcessor`
 /// in `src/main/resources/META-INF/spring.factories` to become active.
 ///
 /// @see FunctionsPropertySource

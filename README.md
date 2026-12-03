@@ -116,7 +116,7 @@ jdbc-url: "jdbc:postgresql://user:${fn.urlEncode(${DB_PASSWORD})}@localhost:5432
 
 ## Requirements
 
-- Spring Boot 3.x
+- Spring Boot 4.0+
 - Java 17+
 
 
