@@ -1,6 +1,10 @@
 # Changelog
 
-## Upcoming: 2.0.0
+## Upcoming: 2.1.0
+
+
+
+## 2.0.0 (2026-12-03)
 
 Breaking Changes
 - Requires Spring Boot 4.0 or later. Spring Boot 3 is not supported anymore. ([#35](https://github.com/dedica-team/config-functions/pull/35))
