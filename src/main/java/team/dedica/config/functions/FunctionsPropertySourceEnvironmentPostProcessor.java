@@ -10,7 +10,7 @@ import org.springframework.core.env.PropertySource;
 
 /// Registers the [FunctionsPropertySource].
 ///
-/// This processor must be registered as `org.springframework.boot.env.EnvironmentPostProcessor`
+/// This processor must be registered as `org.springframework.boot.EnvironmentPostProcessor`
 /// in `src/main/resources/META-INF/spring.factories` to become active.
 ///
 /// @see FunctionsPropertySource
