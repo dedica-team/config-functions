@@ -2,7 +2,11 @@
 
 ## Upcoming: 1.3.0
 
+Breaking Changes
+- Requires Spring Boot 4.0 or later. Spring Boot 3 is not supported anymore.
+
 Dependency Updates
+- Spring Boot `3.5.16` → `4.2.0`
 
 ## 1.2.1 (2026-12-02)
 
