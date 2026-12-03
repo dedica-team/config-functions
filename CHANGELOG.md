@@ -5,8 +5,13 @@
 Breaking Changes
 - Requires Spring Boot 4.0 or later. Spring Boot 3 is not supported anymore.
 
+Development:
+- Avoid Maven warning regarding Dependency Plugin
+
 Dependency Updates
 - Spring Boot `3.5.16` → `4.2.0`
+- Maven
+  - Maven Dependency Plugin `3.11.0` (version pinned, provided by Maven before)
 
 ## 1.2.1 (2026-12-02)
 
